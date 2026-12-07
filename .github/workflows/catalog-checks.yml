@@ -12,8 +12,6 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      generated: ${{ steps.install.outputs.generated }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,17 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        id: install
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-            echo "generated=false" >> "$GITHUB_OUTPUT"
-          else
-            npm install
-            npm ci
-            echo "generated=true" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Install locked dependencies
+        run: npm ci
       - name: Verify JSON Server CLI
         run: npm exec -- json-server --help
       - run: npm run typecheck
@@ -51,28 +40,3 @@ jobs:
           name: dependency-audit
           path: audit.json
           if-no-files-found: ignore
-  persist-lockfile:
-    needs: verify
-    if: needs.verify.outputs.generated == 'true' && github.ref == 'refs/heads/feature/003-product-catalog'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: feature/003-product-catalog
-      - name: Ensure branch is unchanged
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/download-artifact@v4
-        with:
-          name: package-lock
-          path: .
-      - name: Commit generated lockfile only
-        run: |
-          test -f package-lock.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- package-lock.json
-          git commit -m 'chore: persist CI-generated npm lockfile (T01)'
-          git push origin HEAD:refs/heads/feature/003-product-catalog
