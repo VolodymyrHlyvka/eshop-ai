@@ -4,7 +4,7 @@
 - Branch: feature/003-product-catalog
 - Reviewed inputs: spec blob 5ef90612c8378a9b58e1f97da3cc809525ec87ce; plan blob 17ad3b3dbde466435f008350be7bcfbaa02dd8d4
 - Approval: developer approved the technical review checklist and requested task decomposition.
-- Status: T01–T04 completed; T05, T06 and T08 in progress. Cloud verification via GitHub Actions.
+- Status: T01–T06 and T08 completed; T07, T09–T12 implemented, verification pending. Cloud verification via GitHub Actions.
 
 ## 1. Execution rules
 
@@ -67,14 +67,16 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 - Done: eleven valid SVG assets, no external requests or third-party assets, paths match agreed naming contract; T13 confirms every seed image resolves.
 
 ### T05 — Vite proxy
-- [ ] Complete T05
+- [x] Complete T05
+- Evidence: run #13 typecheck and build passed; proxy smoke deferred to T13.
 - Dependencies: T01.
 - Files: vite.config.ts.
 - Configure dev and preview proxy for /api/products to http://127.0.0.1:3001/products (strip /api). Preserve React plugin.
 - Done: config typechecks, both proxy modes configured; actual end-to-end proxy smoke check is a T13 integration gate after T03 and build. No production backend assumption.
 
 ### T06 — API client and tests
-- [ ] Complete T06
+- [x] Complete T06
+- Evidence: run #13 API tests passed.
 - Dependencies: T01, T02.
 - Files: src/features/products/api/products.ts, products.test.ts.
 - Implement fetch of /api/products with AbortSignal and HTTP status checks. Parse unknown JSON and validate entire collection per plan.md.
@@ -88,7 +90,8 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 - Done: passing hook tests for state transitions, retry after failure, cancellation on unmount, stale result suppression and StrictMode replay. Do not assert exactly one initial HTTP call under StrictMode.
 
 ### T08 — Product card
-- [ ] Complete T08
+- [x] Complete T08
+- Evidence: run #13 card tests passed.
 - Dependencies: T01, T02, T04.
 - Files: src/features/products/components/ProductCard.tsx, ProductCard.test.tsx.
 - Render image, meaningful alt text, name, formatted USD price, description and category. Use fallback image once on failure. No purchase/edit/details actions.
@@ -195,4 +198,4 @@ Waves are conservative scheduling guidance, not mandatory global barriers; the d
 
 ## 7. Definition of done
 
-All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 4/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.
+All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 7/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.

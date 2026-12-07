@@ -1,0 +1,13 @@
+#catalog-heading { margin: 0 0 1.25rem; font-size: 1.5rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.product-grid > li { min-width: 0; }
+.product-card { height: 100%; overflow: hidden; border: 1px solid #dbe2ea; border-radius: 12px; background: white; display: flex; flex-direction: column; }
+.product-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #f1f5f9; }
+.product-card__body { padding: 1rem; overflow-wrap: anywhere; }
+.product-card__body h3 { margin: .35rem 0 .6rem; font-size: 1.05rem; }
+.product-card__category { margin: 0; color: #475569; font-size: .8rem; }
+.product-card__price { font-weight: 700; margin: 0 0 .6rem; color: #0f766e; }
+.product-card__description { margin: 0; color: #475569; line-height: 1.5; font-size: .9rem; }
+.catalog-state { padding: 1.5rem; background: white; border: 1px solid #dbe2ea; border-radius: 12px; }
+.catalog-state button { background: #0f766e; color: white; border: 0; padding: .65rem 1rem; border-radius: 6px; cursor: pointer; font: inherit; }
+.catalog-state button:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }

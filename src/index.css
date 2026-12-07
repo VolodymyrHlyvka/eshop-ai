@@ -1,12 +1,4 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #222;
-  background: #fafafa;
-}
-
-main {
-  max-width: 720px;
-  margin: 4rem auto;
-  padding: 1rem;
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+main { max-width: 1200px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem); }
+main > h1 { margin: 0 0 2rem; font-size: 2rem; letter-spacing: -.04em; }
