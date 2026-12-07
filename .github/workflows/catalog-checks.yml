@@ -33,6 +33,33 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Install isolated browser verification tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catalog-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/catalog-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser and proxy verification
+        run: |
+          set -e
+          ./node_modules/.bin/json-server db.json --port 3001 --host 127.0.0.1 > /tmp/catalog-api-browser.log 2>&1 &
+          api=$!
+          ./node_modules/.bin/vite --host 127.0.0.1 --port 5173 --strictPort > /tmp/catalog-vite.log 2>&1 &
+          dev=$!
+          ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/catalog-preview.log 2>&1 &
+          preview=$!
+          trap 'kill "$api" "$dev" "$preview" 2>/dev/null || true' EXIT
+          for url in http://127.0.0.1:3001/products http://127.0.0.1:5173 http://127.0.0.1:4173; do
+            curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 "$url" > /dev/null
+          done
+          cp scripts/verify-catalog.mjs "$RUNNER_TEMP/catalog-browser/verify-catalog.mjs"
+          node "$RUNNER_TEMP/catalog-browser/verify-catalog.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-browser-screenshots
+          path: |
+            catalog-desktop.png
+            catalog-mobile.png
+          if-no-files-found: ignore
       - name: Dependency audit (report only)
         run: npm audit --json > audit.json || true
       - uses: actions/upload-artifact@v4
