@@ -4,7 +4,7 @@
 - Branch: feature/003-product-catalog
 - Reviewed inputs: spec blob 5ef90612c8378a9b58e1f97da3cc809525ec87ce; plan blob 17ad3b3dbde466435f008350be7bcfbaa02dd8d4
 - Approval: developer approved the technical review checklist and requested task decomposition.
-- Status: T01, T02 and T04 completed; T03, T05, T06 and T08 in progress. Cloud verification via GitHub Actions.
+- Status: T01–T04 completed; T05, T06 and T08 in progress. Cloud verification via GitHub Actions.
 
 ## 1. Execution rules
 
@@ -51,7 +51,8 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 - Done: types match plan.md, all four UI states represented, no unrelated global state or runtime dependencies, typecheck passes when toolchain is available.
 
 ### T03 — Mock backend data
-- [ ] Complete T03
+- [x] Complete T03
+- Evidence: [run #12](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47936491363) started JSON Server, verified ten records exactly match db.json, unique IDs, valid fields and image paths.
 - Dependencies: T01, T02.
 - Files: db.json.
 - Seed exact ten named products and prices from plan.md, IDs 1–10 as strings, categories, descriptions and corresponding local image paths. Agree filenames with T04 before independent work.
@@ -194,4 +195,4 @@ Waves are conservative scheduling guidance, not mandatory global barriers; the d
 
 ## 7. Definition of done
 
-All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 3/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.
+All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 4/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.
