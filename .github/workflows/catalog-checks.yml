@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
         run: npm exec -- json-server --help
       - name: Mock backend smoke
         run: |
-          npm run dev:api > /tmp/catalog-api.log 2>&1 &
+          ./node_modules/.bin/json-server db.json --port 3001 --host 127.0.0.1 > /tmp/catalog-api.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3001/products > /tmp/catalog-products.json
