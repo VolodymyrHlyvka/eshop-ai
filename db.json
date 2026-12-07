@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Mouse",
+      "price": 24.99,
+      "image": "/images/products/wireless-mouse.svg",
+      "description": "Compact wireless mouse.",
+      "category": "Electronics"
+    },
+    {
+      "id": "2",
+      "name": "Mechanical Keyboard",
+      "price": 79.99,
+      "image": "/images/products/mechanical-keyboard.svg",
+      "description": "Tactile keyboard for everyday typing.",
+      "category": "Electronics"
+    },
+    {
+      "id": "3",
+      "name": "USB-C Hub",
+      "price": 39.99,
+      "image": "/images/products/usb-c-hub.svg",
+      "description": "Connect multiple devices through one hub.",
+      "category": "Electronics"
+    },
+    {
+      "id": "4",
+      "name": "Desk Lamp",
+      "price": 34.99,
+      "image": "/images/products/desk-lamp.svg",
+      "description": "Adjustable lamp for a comfortable workspace.",
+      "category": "Home"
+    },
+    {
+      "id": "5",
+      "name": "Notebook",
+      "price": 9.99,
+      "image": "/images/products/notebook.svg",
+      "description": "Ruled notebook for everyday notes.",
+      "category": "Stationery"
+    },
+    {
+      "id": "6",
+      "name": "Travel Mug",
+      "price": 19.99,
+      "image": "/images/products/travel-mug.svg",
+      "description": "Reusable mug for drinks on the go.",
+      "category": "Accessories"
+    },
+    {
+      "id": "7",
+      "name": "Backpack",
+      "price": 49.99,
+      "image": "/images/products/backpack.svg",
+      "description": "Roomy everyday backpack.",
+      "category": "Accessories"
+    },
+    {
+      "id": "8",
+      "name": "Water Bottle",
+      "price": 14.99,
+      "image": "/images/products/water-bottle.svg",
+      "description": "Reusable bottle for daily hydration.",
+      "category": "Accessories"
+    },
+    {
+      "id": "9",
+      "name": "Headphones",
+      "price": 59.99,
+      "image": "/images/products/headphones.svg",
+      "description": "Over-ear headphones for everyday listening.",
+      "category": "Electronics"
+    },
+    {
+      "id": "10",
+      "name": "Desk Organizer",
+      "price": 12.99,
+      "image": "/images/products/desk-organizer.svg",
+      "description": "Keep pens and desk supplies organized.",
+      "category": "Home"
+    }
+  ]
+}

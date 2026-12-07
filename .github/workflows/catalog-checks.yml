@@ -23,6 +23,13 @@ jobs:
         run: npm ci
       - name: Verify JSON Server CLI
         run: npm exec -- json-server --help
+      - name: Mock backend smoke
+        run: |
+          npm run dev:api > /tmp/catalog-api.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3001/products > /tmp/catalog-products.json
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync("/tmp/catalog-products.json","utf8")); const seed=JSON.parse(fs.readFileSync("db.json","utf8")).products; assert.equal(p.length,10); assert.deepEqual(p,seed); assert.equal(new Set(p.map(x=>x.id)).size,10); assert.ok(p.every(x=>typeof x.id==="string" && typeof x.price==="number" && Number.isFinite(x.price) && x.price>=0 && ["name","image","description","category"].every(k=>typeof x[k]==="string" && x[k].trim()) && fs.existsSync("public"+x.image))); console.log("PASS: GET /products returned all 10 valid seed records with local assets");'
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

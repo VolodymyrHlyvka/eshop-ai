@@ -4,7 +4,7 @@
 - Branch: feature/003-product-catalog
 - Reviewed inputs: spec blob 5ef90612c8378a9b58e1f97da3cc809525ec87ce; plan blob 17ad3b3dbde466435f008350be7bcfbaa02dd8d4
 - Approval: developer approved the technical review checklist and requested task decomposition.
-- Status: T01 configuration committed; cloud verification in progress. Remaining tasks pending.
+- Status: T01, T02 and T04 completed; T03, T05, T06 and T08 in progress. Cloud verification via GitHub Actions.
 
 ## 1. Execution rules
 
@@ -34,19 +34,17 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 ## 3. Detailed tasks
 
 ### T01 — Dependencies and test infrastructure
-- [ ] Complete T01
-- Execution status: IN PROGRESS — configuration committed; GitHub Actions verification pending.
-- Evidence: Node v22.16.0 and npm 10.9.2 satisfy the runtime baseline. `npm view json-server@1.0.0-beta.15 version --fetch-retries=0 --fetch-timeout=5000` failed with EAI_AGAIN (getaddrinfo registry.npmjs.org). Package availability, installation, CLI, lockfile, typecheck and test runner remain unverified. Stopped before modifying application/tooling files, in accordance with T01's blocker rule.
-- Recovery: developer requested no local setup. Rechecked npm registry from the chat execution environment; EAI_AGAIN persists. Use GitHub-hosted Actions runner instead. Added .github/workflows/catalog-checks.yml (read-only repository token) as an execution-environment adjustment; no approved product architecture or dependency major versions changed.
-- Implementation: package.json scripts and dependencies, vitest.config.ts, src/test/setup.ts, src/test/tooling.test.tsx and tsconfig.json committed. Smoke test is temporary until feature coverage replaces it.
-- Cloud evidence: [Actions run 47935456767](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47935456767) for commit 49dd5889a462e94eea97427db1ce933314393645. Latest observed status: checkout and Node setup passed; npm installation in progress; CLI, typecheck, tests, build and lockfile artifact pending. Lockfile not yet committed. Inspect completed run, retrieve generated lockfile if available, commit it, and verify npm ci against the committed lockfile. Keep T01 unchecked until all completion criteria pass.
+- [x] Complete T01
+- Evidence: [run #6](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47935456767) installed dependencies, verified CLI flags, typechecked, passed 1 smoke test and built. [Run #8](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47935970475) persisted the generated lockfile; [run #10](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47936209356) passed npm ci using the committed lockfile, CLI, typecheck, smoke test and build. The temporary lockfile write job was removed; CI is read-only. Original chat registry DNS blocker resolved by cloud execution.
+- Security finding: npm audit reported 1 moderate and 2 critical package findings involving Vitest 3, @vitest/mocker and tinypool. Audit recommends a major Vitest upgrade; no unapproved upgrade performed. Keep development/test environment private; do not deploy pending security review. Audit report is available from run #8.
 - Dependencies: none.
 - Files: package.json, package-lock.json, vitest.config.ts, src/test/setup.ts, tsconfig.json (if needed).
 - Add exact JSON Server 1.0.0-beta.15; add test dependencies from plan.md. Preserve existing framework major versions. Add dev:api, test and test:watch scripts. Configure React plugin, jsdom, jest-dom and cleanup.
 - Done: actual dependency installation succeeds, lockfile generated, npm ci succeeds, CLI options for pinned mock server are confirmed, npm run typecheck succeeds, and test runner is demonstrated with a minimal smoke test (remove temporary test if replaced by permanent coverage). If version or registry fails, stop and report blocker.
 
 ### T02 — Shared data types
-- [ ] Complete T02
+- [x] Complete T02
+- Evidence: commit d6b1624; run #10 passed typecheck and build.
 - Dependencies: none.
 - Files: src/features/products/types.ts.
 - Define Product with six fields and string ID, numeric USD price; define discriminated request-state union.
@@ -60,7 +58,8 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 - Done: JSON valid, ten records match contract and IDs unique; actual local GET /products on port 3001 returns HTTP 200 and ten records. Preserve seed data after tests.
 
 ### T04 — Local image assets
-- [ ] Complete T04
+- [x] Complete T04
+- Evidence: commit fee5121; all 11 original SVG files retrieved from branch and checked for matching filenames and SVG structure. Browser asset resolution remains T13.
 - Dependencies: none.
 - Files: public/images/products/*.svg.
 - Create ten original SVG illustrations corresponding to planned inventory plus fallback.svg. Use kebab-case product names; coordinate paths with T03.
@@ -195,4 +194,4 @@ Waves are conservative scheduling guidance, not mandatory global barriers; the d
 
 ## 7. Definition of done
 
-All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 0/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.
+All required tasks completed with evidence, all nine FRs and eight ACs accounted for, no unapproved scope changes, documented local setup, reproducible dependency installation, successful checks and a reviewable PR. No merge until developer review. Current progress: 3/14. Task completion boxes, not this initial progress statement, are the source of subsequent status updates.
