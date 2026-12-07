@@ -4,7 +4,7 @@
 - Branch: feature/003-product-catalog
 - Reviewed inputs: spec blob 5ef90612c8378a9b58e1f97da3cc809525ec87ce; plan blob 17ad3b3dbde466435f008350be7bcfbaa02dd8d4
 - Approval: developer approved the technical review checklist and requested task decomposition.
-- Status: Execution authorized by developer for T01 only; T01 blocked, remaining tasks pending.
+- Status: T01 configuration committed; cloud verification in progress. Remaining tasks pending.
 
 ## 1. Execution rules
 
@@ -35,9 +35,11 @@ Independent tasks may run in parallel if their file ownership does not overlap a
 
 ### T01 — Dependencies and test infrastructure
 - [ ] Complete T01
-- Execution status: BLOCKED — npm registry connectivity.
+- Execution status: IN PROGRESS — configuration committed; GitHub Actions verification pending.
 - Evidence: Node v22.16.0 and npm 10.9.2 satisfy the runtime baseline. `npm view json-server@1.0.0-beta.15 version --fetch-retries=0 --fetch-timeout=5000` failed with EAI_AGAIN (getaddrinfo registry.npmjs.org). Package availability, installation, CLI, lockfile, typecheck and test runner remain unverified. Stopped before modifying application/tooling files, in accordance with T01's blocker rule.
-- Resume: use a Node environment with npm registry access; repeat package metadata check, install approved dependencies, generate lockfile, configure tooling and execute completion checks. Do not mark complete without evidence.
+- Recovery: developer requested no local setup. Rechecked npm registry from the chat execution environment; EAI_AGAIN persists. Use GitHub-hosted Actions runner instead. Added .github/workflows/catalog-checks.yml (read-only repository token) as an execution-environment adjustment; no approved product architecture or dependency major versions changed.
+- Implementation: package.json scripts and dependencies, vitest.config.ts, src/test/setup.ts, src/test/tooling.test.tsx and tsconfig.json committed. Smoke test is temporary until feature coverage replaces it.
+- Cloud evidence: [Actions run 47935456767](https://github.com/VolodymyrHlyvka/eshop-ai/actions/runs/47935456767) for commit 49dd5889a462e94eea97427db1ce933314393645. Latest observed status: checkout and Node setup passed; npm installation in progress; CLI, typecheck, tests, build and lockfile artifact pending. Lockfile not yet committed. Inspect completed run, retrieve generated lockfile if available, commit it, and verify npm ci against the committed lockfile. Keep T01 unchecked until all completion criteria pass.
 - Dependencies: none.
 - Files: package.json, package-lock.json, vitest.config.ts, src/test/setup.ts, tsconfig.json (if needed).
 - Add exact JSON Server 1.0.0-beta.15; add test dependencies from plan.md. Preserve existing framework major versions. Add dev:api, test and test:watch scripts. Configure React plugin, jsdom, jest-dom and cleanup.
