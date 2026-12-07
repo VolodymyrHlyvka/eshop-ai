@@ -1,0 +1,30 @@
+name: Catalog checks
+on:
+  push:
+    branches: ['feature/003-product-catalog']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies and generate lockfile if absent
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install && npm ci; fi
+      - name: Verify JSON Server CLI
+        run: npm exec -- json-server --help
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: ignore
